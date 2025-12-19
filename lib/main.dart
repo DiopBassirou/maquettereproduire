@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:maquettereproduire/screens/onboarding_screen.dart';
 
 // Import des nouvelles pages
 import 'screens/course_detail_screen.dart';
@@ -35,7 +36,7 @@ class MyApp extends StatelessWidget {
       ),
       initialRoute: '/',
       routes: {
-        '/': (context) => const HomeScreen(),
+        '/': (context) => const OnboardingScreen(),
         '/login': (context) => const LoginScreen(),
         '/course-detail': (context) => CourseDetailScreen(
           course: Course(id: '1', title: 'Cours démo'),

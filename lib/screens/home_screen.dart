@@ -960,10 +960,10 @@ class _HomeScreenState extends State<HomeScreen> {
                 activeIcon: Icons.menu_book,
                 label: 'Cours',
                 isActive: _selectedIndex == 1,
-               onTap: () => setState(() {
-                // _selectedIndex = 1;
-                Navigator.pushNamed(context, '/my-courses');
-               }),
+                onTap: () => setState(() {
+                  // _selectedIndex = 1;
+                  Navigator.pushNamed(context, '/my-courses');
+                }),
               ),
 
               // Recherche
@@ -972,9 +972,9 @@ class _HomeScreenState extends State<HomeScreen> {
                 activeIcon: Icons.search,
                 label: 'Recherche',
                 isActive: _selectedIndex == 2,
-               onTap: () => setState(() {
-                // _selectedIndex = 2;
-                Navigator.pushNamed(context, '/search');
+                onTap: () => setState(() {
+                  // _selectedIndex = 2;
+                  Navigator.pushNamed(context, '/search');
                 }),
               ),
 

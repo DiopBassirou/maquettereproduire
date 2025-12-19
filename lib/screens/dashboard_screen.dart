@@ -716,22 +716,50 @@ class PaymentCard extends StatelessWidget {
 }
 
 // Page Historique des paiements (nouvelle page)
-class PaymentHistoryScreen extends StatelessWidget {
+
+class PaymentHistoryScreen extends StatefulWidget {
   const PaymentHistoryScreen({super.key});
+
+  @override
+  State<PaymentHistoryScreen> createState() => _PaymentHistoryScreenState();
+}
+
+class _PaymentHistoryScreenState extends State<PaymentHistoryScreen> {
+  // Liste des paiements (avec groupes séparés)
+  final List<List<Map<String, dynamic>>> _paymentGroups = [
+    [
+      {'title': 'Préparation', 'date': '13 Octobre 2022', 'amount': 200},
+      {'title': 'Préparation', 'date': '13 Octobre 2022', 'amount': 200},
+    ],
+    [
+      {'title': 'Préparation', 'date': '13 Octobre 2022', 'amount': 200},
+      {'title': 'Préparation', 'date': '13 Octobre 2022', 'amount': 200},
+    ],
+    [
+      {'title': 'Préparation', 'date': '13 Octobre 2022', 'amount': 200},
+    ],
+    [
+      {'title': 'Préparation', 'date': '13 Octobre 2022', 'amount': 200},
+    ],
+    [
+      {'title': 'Préparation', 'date': '13 Octobre 2022', 'amount': 200},
+    ],
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppTheme.backgroundColor,
+      backgroundColor: Colors.white,
       appBar: AppBar(
         title: const Text(
           'Historique des paiements',
           style: TextStyle(
             fontFamily: 'Roboto',
             fontWeight: FontWeight.bold,
+            color: Colors.white,
           ),
         ),
-        backgroundColor: AppTheme.primaryColor,
+        backgroundColor: const Color(0xFF0059AB), // Bleu
         foregroundColor: Colors.white,
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
@@ -743,43 +771,66 @@ class PaymentHistoryScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            
-            const Text(
-              'Consultez ici tous vos paiements reçus par mission.',
-              style: TextStyle(
-                fontFamily: 'Roboto',
-                fontSize: 16,
-                color: AppTheme.grey,
-              ),
-            ),
-            
-            const SizedBox(height: 20),
-            
-            // Barre de recherche
+            // Section titre avec fond bleu
             Container(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              width: double.infinity,
+              padding: const EdgeInsets.all(20),
               decoration: BoxDecoration(
-                color: Color(0xFF0059AB),
-                borderRadius: BorderRadius.circular(8),
-                border: Border.all(color: Colors.grey[300]!),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withOpacity(0.05),
-                    blurRadius: 4,
-                    offset: const Offset(0, 2),
+                color: const Color(0xFF0059AB), // Bleu
+                borderRadius: BorderRadius.circular(12),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text(
+                    'Historique des paiements',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 22,
+                      fontWeight: FontWeight.bold,
+                      color: Colors.white,
+                    ),
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    'Consultez ici tous vos paiements reçus par mission.',
+                    style: TextStyle(
+                      fontFamily: 'Roboto',
+                      fontSize: 16,
+                      color: Colors.white.withOpacity(0.9),
+                    ),
                   ),
                 ],
               ),
+            ),
+            
+            const SizedBox(height: 24),
+            
+            // Barre de recherche - simple avec bordure grise
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.grey[300]!),
+              ),
               child: Row(
                 children: [
-                  Icon(Icons.search, color: AppTheme.grey),
+                  Icon(Icons.search, color: Colors.grey[500]),
                   const SizedBox(width: 12),
                   Expanded(
                     child: TextField(
                       decoration: InputDecoration(
                         border: InputBorder.none,
                         hintText: 'Rechercher un paiement ou date...',
-                        hintStyle: TextStyle(color: Colors.grey[400]),
+                        hintStyle: TextStyle(
+                          color: Colors.grey[500],
+                          fontFamily: 'Roboto',
+                        ),
+                      ),
+                      style: const TextStyle(
+                        color: Colors.black,
+                        fontFamily: 'Roboto',
                       ),
                     ),
                   ),
@@ -789,22 +840,92 @@ class PaymentHistoryScreen extends StatelessWidget {
             
             const SizedBox(height: 24),
             
-            // Liste des paiements
+            // Liste des groupes de paiements avec séparateurs
             Column(
               children: List.generate(
-                7,
-                (index) => Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  child: PaymentCard(
-                    title: 'Préparation',
-                    date: '13 Octobre 2022',
-                    amount: 200,
-                  ),
-                ),
+                _paymentGroups.length,
+                (groupIndex) {
+                  final group = _paymentGroups[groupIndex];
+                  return Column(
+                    children: [
+                      // Paiements dans ce groupe
+                      Column(
+                        children: List.generate(
+                          group.length,
+                          (itemIndex) => _buildPaymentItem(
+                            title: group[itemIndex]['title'] as String,
+                            date: group[itemIndex]['date'] as String,
+                            amount: group[itemIndex]['amount'] as double, 
+                            
+                            isLastInGroup: itemIndex == group.length - 1,
+                          ),
+                        ),
+                      ),
+                      
+                      // Séparateur horizontal (sauf après le dernier groupe)
+                      if (groupIndex < _paymentGroups.length - 1)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          child: Container(
+                            height: 1,
+                            color: Colors.grey[300],
+                          ),
+                        ),
+                    ],
+                  );
+                },
               ),
             ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _buildPaymentItem({
+    required String title,
+    required String date,
+    required double amount,
+    required bool isLastInGroup,
+  }) {
+    return Container(
+      margin: EdgeInsets.only(bottom: isLastInGroup ? 0 : 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              fontFamily: 'Roboto',
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                date,
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 16,
+                  color: Colors.grey,
+                ),
+              ),
+              Text(
+                '${amount.toInt()} €',
+                style: const TextStyle(
+                  fontFamily: 'Roboto',
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                  color: Colors.black,
+                ),
+              ),
+            ],
+          ),
+        ],
       ),
     );
   }

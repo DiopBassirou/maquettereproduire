@@ -19,17 +19,17 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     OnboardingPage(
       title: 'Rejoignez ARS',
       subtitle: 'Découvrez une communauté de chefs passionnés',
-      imageAsset: 'assets/chef1.png', // À remplacer par vos assets
+      imageAsset: 'assets/images/chef1.jpg', // À remplacer par vos assets
     ),
     OnboardingPage(
       title: 'Formez-Vous',
       subtitle: 'Accédez à des formations exclusives',
-      imageAsset: 'assets/chef2.png',
+      imageAsset: 'assets/images/chef2.png',
     ),
     OnboardingPage(
       title: 'Collaborez',
       subtitle: 'Travaillez sur des projets prestigieux',
-      imageAsset: 'assets/chef3.png',
+      imageAsset: 'assets/images/chef3.png',
     ),
   ];
 
